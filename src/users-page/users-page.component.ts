@@ -6,7 +6,7 @@ import { UserCreateComponent } from '../user-create/user-create.component';
 import { IUser } from '../interfaces/IUser';
 import { FormsModule } from '@angular/forms';
 import { UsersFilterComponent } from '../users-filter/users-filter.component';
-import { BehaviorSubject, combineLatest, map } from 'rxjs';
+import { BehaviorSubject, combineLatest, map, Observable } from 'rxjs';
 
 @Component({
   selector: 'app-users-page',
@@ -17,8 +17,8 @@ import { BehaviorSubject, combineLatest, map } from 'rxjs';
 export class UsersPageComponent {
 
   user: UserService = inject(UserService);
-  private search$ = new BehaviorSubject<string>('');
-  filteredUsers$ = combineLatest([this.user.users$, this.search$]).pipe(
+  private search$: BehaviorSubject<string> = new BehaviorSubject<string>('');
+  filteredUsers$: Observable<IUser[]> = combineLatest([this.user.users$, this.search$]).pipe(
     map(([users, search]) => users.filter(user => user.name.trim().toLowerCase().includes(search)))
   );
 
